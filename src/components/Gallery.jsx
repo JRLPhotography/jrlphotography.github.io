@@ -41,6 +41,7 @@ export default function Gallery({ items, title, showPricingLink = false }) {
               className="image"
               style={{ backgroundImage: `url("${item.thumbnail}")` }}
               aria-label={`Ver fotografía ${index + 1}${item.caption ? `: ${item.caption}` : ''}`}
+              onContextMenu={(event) => event.preventDefault()}
               onClick={(event) => {
                 event.preventDefault();
                 setActiveIndex(index);
@@ -80,7 +81,11 @@ export default function Gallery({ items, title, showPricingLink = false }) {
               ‹
             </button>
             <figure>
-              <img src={activeItem.full} alt={activeItem.caption || activeItem.title || `Fotografía ${activeIndex + 1}`} />
+              <img
+                src={activeItem.full}
+                alt={activeItem.caption || activeItem.title || `Fotografía ${activeIndex + 1}`}
+                onContextMenu={(event) => event.preventDefault()}
+              />
               {(activeItem.title || activeItem.caption) && (
                 <figcaption>
                   {activeItem.title && <h2>{activeItem.title}</h2>}
